@@ -1,0 +1,33 @@
+﻿frontend/src/components/kit/Badge.tsx:3: export type BadgeTone = "neutral" | "brand" | "success" | "uncertain" | "gap";
+frontend/src/components/kit/Badge.tsx:9: uncertain: "border-uncertain-300 bg-uncertain-50 text-uncertain-800",
+frontend/src/components/kit/Badge.tsx:13: /** A short status label. The meaning is always in the text; colour only reinforces it. */
+frontend/src/features/assess/SolveForm.tsx:371: <section aria-labelledby={id("conflict-h")} className="space-y-3 rounded-xl border-2 border-uncertain-700 bg-uncertain-50 p-4">
+frontend/src/features/assess/SolveForm.tsx:372: <h3 id={id("conflict-h")} className="m-0 font-semibold text-uncertain-800">
+frontend/src/features/demo/ComparisonCards.tsx:62: <p className="m-0 text-sm text-slate-700">Most supported cause (an estimate). Not a certainty.</p>
+frontend/src/features/demo/shared.ts:8: { value: "A_retains", label: "Student A keeps the misconception after the lesson" },
+frontend/src/features/demo/shared.ts:9: { value: "B_retains", label: "Student B keeps the misconception after the lesson" },
+frontend/src/features/diagnosis/ConclusionView.tsx:74: <Badge tone={inconclusive ? "uncertain" : "brand"}>{inconclusive ? "Not yet clear" : "Estimate"}</Badge>
+frontend/src/features/graph/ConceptNode.tsx:37: {!node.sourced ? <Badge tone="uncertain">Unsourced</Badge> : null}
+frontend/src/features/graph/GraphView.tsx:155: {!n.sourced ? <Badge tone="uncertain">Unsourced</Badge> : null}
+frontend/src/features/graph/GraphView.tsx:235: <p className="m-0">{`${MASTERY.developing.icon} Developing: some correct answers, not enough evidence to call it secure.`}</p>
+frontend/src/features/graph/GraphView.tsx:236: <p className="m-0">{`${MASTERY.secure.icon} ${MASTERY_RULE_TEXT}`}</p>
+frontend/src/features/graph/mastery.ts:8: secure: { label: "Secure", icon: "\u2713" },
+frontend/src/features/graph/mastery.ts:15: developing: "uncertain",
+frontend/src/features/graph/mastery.ts:16: secure: "success",
+frontend/src/features/graph/mastery.ts:21: ambiguous: "uncertain",
+frontend/src/features/profile/ProgressView.tsx:173: function calibrationNote(c: ProfileConcept): string | null {
+frontend/src/features/profile/ProgressView.tsx:174: if (c.calibration === "confident_error") return "You were very confident on an answer that was wrong";
+frontend/src/features/profile/ProgressView.tsx:175: if (c.calibration === "underconfident") return "You were less confident than your results suggest (underconfident)";
+frontend/src/features/profile/ProgressView.tsx:216: const notes = profile ? profile.concepts.map((c) => ({ c, text: calibrationNote(c) })).filter((x) => x.text) : [];
+frontend/src/features/profile/ProgressView.tsx:294: <Badge tone="uncertain">Assisted evidence, not mastery</Badge>
+frontend/src/features/start/StartPage.tsx:67: <div className="rounded-xl border border-uncertain-300 bg-uncertain-50 p-3 text-center text-sm font-semibold text-uncertain-800">Gap B</div>
+frontend/src/features/teachback/TeachBackCard.tsx:39: const unsure = result.uncertain || result.confidence === "low";
+frontend/src/features/teachback/TeachBackCard.tsx:43: data-uncertain={unsure ? "true" : "false"}
+frontend/src/lib/api/types.ts:33: export type MasteryState = "not_assessed" | "struggling" | "developing" | "secure";
+frontend/src/lib/api/types.ts:300: export type Calibration = "confident_error" | "underconfident" | null;
+frontend/src/lib/api/types.ts:312: calibration: Calibration;
+frontend/src/lib/api/types.ts:331: export type DemoPersona = "A" | "B" | "P_REVERSED" | "P_SAMPLE_SPACE" | "A_retains" | "B_retains" | "DONT_KNOW" | "OMIT_FIELD" | "CONFLICT";
+frontend/src/lib/api/types.ts:409: uncertain: boolean;
+frontend/src/lib/copy.ts:3: export const ESTIMATE_WORDING = "Estimate from author-set priors. Not a calibrated or validated confidence.";
+frontend/src/lib/labels.ts:70: /** Matches the backend mastery rule (bkt.py): secure needs enough independent evidence and high mastery. */
+frontend/src/lib/labels.ts:72: "Secure means at least 3 independent observations, at least 2 correct, and mastery of 80% or more.";

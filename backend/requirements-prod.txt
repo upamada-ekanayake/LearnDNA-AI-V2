@@ -1,0 +1,26 @@
+# Runtime-only pins for the production image (no pytest). Versions match backend/requirements.txt and the
+# versions verified in backend/.venv-clean. Transitive packages are pinned too so the image is reproducible.
+# Direct dependencies
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.34
+pypdf==7.4.0
+networkx==3.7
+httpx==0.28.1
+# Transitive
+starlette==1.10.0
+pydantic_core==2.50.5
+annotated-types==0.8.0
+annotated-doc==0.0.7
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+python-dotenv==1.2.4
+anyio==4.16.0
+idna==3.22
+h11==0.16.0
+click==8.5.1
+httpcore==1.0.9
+certifi==2026.11.20
+opentelemetry-api==1.46.2

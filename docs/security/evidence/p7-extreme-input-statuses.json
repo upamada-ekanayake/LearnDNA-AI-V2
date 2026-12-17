@@ -1,0 +1,172 @@
+[
+  {
+    "endpoint": "responses",
+    "status": 200,
+    "body": "{\"answer\":1e308,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 200,
+    "body": "{\"answer\":1e308,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 200,
+    "body": "{\"answer\":-1e308,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 200,
+    "body": "{\"answer\":-1e308,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":1e999,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":1e999,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":-1e999,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":-1e999,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":NaN,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":NaN,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":Infinity,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":Infinity,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 200,
+    "body": "{\"answer\":5e-324,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 200,
+    "body": "{\"answer\":5e-324,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":\"5.4abc\",\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":\"5.4abc\",\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 200,
+    "body": "{\"answer\":12345678901234567890123456789012345678901234567890,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 200,
+    "body": "{\"answer\":12345678901234567890123456789012345678901234567890,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":99}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":99}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":-1}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":-1}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3,\"hints_used\":100000}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3,\"hints_used\":100000}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3,\"step_fields\":{\"derivative\":1e999,\"operation\":\"subtract\"}}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3,\"step_fields\":{\"derivative\":1e999,\"operation\":\"subtract\"}}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3,\"step_fields\":{\"derivative\":\"abc\"}}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3,\"step_fields\":{\"derivative\":\"abc\"}}"
+  },
+  {
+    "endpoint": "responses",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3,\"step_fields\":{\"unknown\":1}}"
+  },
+  {
+    "endpoint": "responses/preview",
+    "status": 422,
+    "body": "{\"answer\":1,\"item_id\":\"<current>\",\"reasoning\":\"I worked this out step by step\",\"confidence\":3,\"step_fields\":{\"unknown\":1}}"
+  }
+]

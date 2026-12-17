@@ -1,0 +1,70 @@
+{
+  "title": "Gradient descent notes (built-in sample)",
+  "pages": [
+    {
+      "page": 1,
+      "text": "A function takes an input and returns an output. For example, f(x) = (x - 3)^2 takes a number x and returns the square of x minus 3. The derivative of a function measures how fast the output changes when the input changes a little. Geometrically, it is the slope of the curve at a point. The power rule says the derivative of u^2 is 2u, and the chain rule multiplies by the derivative of the inside expression."
+    },
+    {
+      "page": 2,
+      "text": "The gradient collects the derivatives of a function with respect to each input. For a function of one variable, the gradient is just the derivative. The gradient points in the direction in which the function increases fastest. To make the function smaller, we move in the opposite direction. The learning rate is a small positive number that scales each step."
+    },
+    {
+      "page": 3,
+      "text": "The gradient descent update rule is x_new = x_old - lr * gradient. Each step subtracts the learning rate times the gradient from the current point. Repeating the update moves the point toward a minimum. Convergence means the points settle near a minimum, where the gradient is close to zero. If the learning rate is too large, the steps can overshoot and fail to converge."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "function",
+      "name": "Function",
+      "definition": "A rule that takes an input and returns an output.",
+      "prerequisite_ids": [],
+      "source_refs": [{"page": 1, "quote": "A function takes an input and returns an output."}]
+    },
+    {
+      "id": "derivative",
+      "name": "Derivative",
+      "definition": "The rate at which a function's output changes with its input, shown as the slope of the curve.",
+      "prerequisite_ids": ["function"],
+      "source_refs": [{"page": 1, "quote": "it is the slope of the curve at a point"}]
+    },
+    {
+      "id": "power_rule",
+      "name": "Power rule and chain rule",
+      "definition": "The derivative of u^2 is 2u, multiplied by the derivative of the inside expression.",
+      "prerequisite_ids": ["derivative"],
+      "source_refs": [{"page": 1, "quote": "the derivative of u^2 is 2u"}]
+    },
+    {
+      "id": "gradient",
+      "name": "Gradient",
+      "definition": "The collection of derivatives with respect to each input. It points toward the fastest increase.",
+      "prerequisite_ids": ["derivative", "power_rule"],
+      "source_refs": [{"page": 2, "quote": "The gradient points in the direction in which the function increases fastest."}]
+    },
+    {
+      "id": "learning_rate",
+      "name": "Learning rate",
+      "definition": "A small positive number that scales each step.",
+      "prerequisite_ids": ["function"],
+      "source_refs": [{"page": 2, "quote": "The learning rate is a small positive number that scales each step."}]
+    },
+    {
+      "id": "update_rule",
+      "name": "Gradient descent update rule",
+      "definition": "x_new = x_old - lr * gradient. Each step moves against the gradient by an amount scaled by the learning rate.",
+      "prerequisite_ids": ["gradient", "learning_rate"],
+      "source_refs": [{"page": 3, "quote": "x_new = x_old - lr * gradient"}]
+    },
+    {
+      "id": "convergence",
+      "name": "Convergence",
+      "definition": "Points settle near a minimum, where the gradient is close to zero.",
+      "prerequisite_ids": ["update_rule"],
+      "source_refs": [{"page": 3, "quote": "Convergence means the points settle near a minimum"}]
+    }
+  ],
+  "target_concept_id": "update_rule",
+  "catalog_id": "gradient_descent"
+}

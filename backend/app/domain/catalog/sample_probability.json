@@ -1,0 +1,70 @@
+{
+  "title": "Probability and conditional probability notes (built-in sample)",
+  "pages": [
+    {
+      "page": 1,
+      "text": "A sample space is the set of all possible outcomes of an experiment. An event is a subset of the sample space. When all outcomes are equally likely, the probability of an event A is P(A) = number of outcomes in A divided by number of outcomes in the sample space. For example, if 20 of 50 students passed a quiz, then P(passed) = 20/50 = 0.4. The probability of both events happening together is the joint probability, written P(A and B). It counts the outcomes that belong to A and to B at the same time."
+    },
+    {
+      "page": 2,
+      "text": "Conditional probability asks how likely A is when we already know that B happened. It is written P(A | B), read as the probability of A given B. Knowing B shrinks the sample space to only the outcomes in B. This smaller set is the reduced sample space. Inside it we count the outcomes that are also in A. The formula is P(A | B) = P(A and B) / P(B), and it requires P(B) > 0. The order matters: P(A | B) is usually different from P(B | A), because the two use different reduced sample spaces."
+    },
+    {
+      "page": 3,
+      "text": "Two events are independent if knowing one does not change the probability of the other: P(A | B) = P(A), which is the same as P(A and B) = P(A) * P(B). Two events are mutually exclusive if they cannot happen together, so P(A and B) = 0. These ideas are different. If two events are mutually exclusive and both have positive probability, they are not independent, because knowing that one happened tells us the other did not. For mutually exclusive events, P(A or B) = P(A) + P(B). For overlapping events, P(A or B) = P(A) + P(B) - P(A and B)."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sample_space",
+      "name": "Sample space",
+      "definition": "The set of all possible outcomes of an experiment. An event is a subset of it.",
+      "prerequisite_ids": [],
+      "source_refs": [{"page": 1, "quote": "A sample space is the set of all possible outcomes of an experiment."}]
+    },
+    {
+      "id": "probability_of_event",
+      "name": "Probability of an event",
+      "definition": "With equally likely outcomes, P(A) is the number of outcomes in A divided by the number of outcomes in the sample space.",
+      "prerequisite_ids": ["sample_space"],
+      "source_refs": [{"page": 1, "quote": "the probability of an event A is P(A) = number of outcomes in A divided by number of outcomes in the sample space"}]
+    },
+    {
+      "id": "joint_probability",
+      "name": "Joint probability",
+      "definition": "The probability that A and B happen together, P(A and B).",
+      "prerequisite_ids": ["probability_of_event"],
+      "source_refs": [{"page": 1, "quote": "The probability of both events happening together is the joint probability, written P(A and B)."}]
+    },
+    {
+      "id": "reduced_sample_space",
+      "name": "Reduced sample space",
+      "definition": "Knowing B shrinks the sample space to only the outcomes in B.",
+      "prerequisite_ids": ["sample_space"],
+      "source_refs": [{"page": 2, "quote": "Knowing B shrinks the sample space to only the outcomes in B."}]
+    },
+    {
+      "id": "conditional_probability",
+      "name": "Conditional probability",
+      "definition": "The probability of A given that B happened: P(A | B) = P(A and B) / P(B), with P(B) > 0.",
+      "prerequisite_ids": ["joint_probability", "reduced_sample_space"],
+      "source_refs": [{"page": 2, "quote": "The formula is P(A | B) = P(A and B) / P(B), and it requires P(B) > 0."}]
+    },
+    {
+      "id": "independent_events",
+      "name": "Independent events",
+      "definition": "Knowing one event does not change the probability of the other: P(A and B) = P(A) * P(B).",
+      "prerequisite_ids": ["conditional_probability"],
+      "source_refs": [{"page": 3, "quote": "Two events are independent if knowing one does not change the probability of the other"}]
+    },
+    {
+      "id": "mutually_exclusive_events",
+      "name": "Mutually exclusive events",
+      "definition": "Events that cannot happen together, so P(A and B) = 0.",
+      "prerequisite_ids": ["joint_probability"],
+      "source_refs": [{"page": 3, "quote": "Two events are mutually exclusive if they cannot happen together, so P(A and B) = 0."}]
+    }
+  ],
+  "target_concept_id": "conditional_probability",
+  "catalog_id": "probability"
+}

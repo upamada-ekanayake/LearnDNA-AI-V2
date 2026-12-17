@@ -1,0 +1,50 @@
+# Render Blueprint for the LearnDNA AI backend. Nothing here is deployed until the user creates the Blueprint
+# in the Render dashboard (see docs/deploy/DEPLOYMENT.md). No secret values belong in this file.
+# Free plan facts (render.com/docs/free, checked 2026-12-17, see docs/deploy/PLATFORM_NOTES.md):
+# spins down after 15 min idle (about 1 min to wake), ephemeral filesystem (SQLite is lost on restart/redeploy/spin-down),
+# no persistent disk, no scaling beyond one instance, 512 MB RAM.
+services:
+  - type: web
+    name: learndna-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: "off"   # deploys happen only when the user starts them
+    numInstances: 1            # keep one instance: SQLite file and in-process rate limits assume it
+    envVars:
+      # CORS: the exact Vercel origin, https, no trailing slash, no wildcard. The app refuses to start without it.
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Built-in mode by default so judges never depend on Gemini. Switch to "model" in the dashboard only after
+      # LLM_API_KEY is set there.
+      - key: LLM_MODE
+        value: rules_only
+      - key: LLM_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      # LLM_API_KEY is a secret. Add it by name in the Render dashboard (Environment tab) when switching to model mode.
+      # If you prefer a Blueprint prompt, uncomment the next two lines (Render then asks for a value on creation):
+      # - key: LLM_API_KEY
+      #   sync: false
+      - key: MAX_MODEL_CALLS_PER_SESSION
+        value: "60"
+      - key: MAX_MODEL_CALLS_PER_DAY
+        value: "200"
+      - key: SESSION_TTL_HOURS
+        value: "24"
+      # Render terminates TLS in front of the app, so there is one proxy hop. UNVERIFIED against Render's docs:
+      # see docs/deploy/DEPLOYMENT.md "Check the client IP setting".
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: PDF_MAX_CHILDREN
+        value: "1"
+      - key: PDF_WORKER_MEMORY_MB
+        value: "256"
+      - key: DATABASE_PATH
+        value: /srv/backend/data/learndna.sqlite3
+      - key: PORT
+        value: "10000"

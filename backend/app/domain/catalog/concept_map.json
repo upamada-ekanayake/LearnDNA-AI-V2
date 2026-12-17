@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "note": "Author-estimated matching rules for the concept mapper. Formula patterns run on lightly normalised text (casefold, unicode minus and dashes to '-', alpha/eta/theta/nabla to ascii words, ':=' kept). Terms are matched as whole words after reducing punctuation to spaces. A variant term makes a match ambiguous, never supported. An exclude term in a concept name or definition rejects the match.",
+  "families": {
+    "gradient_descent": {
+      "canonical_concept_id": "update_rule",
+      "canonical_name": "Gradient descent update rule",
+      "aliases": [
+        "gradient descent",
+        "gradient descent update rule",
+        "gradient descent update",
+        "gradient descent step",
+        "gradient descent algorithm",
+        "gradient step",
+        "steepest descent",
+        "method of steepest descent",
+        "update rule",
+        "parameter update",
+        "parameter update rule",
+        "weight update",
+        "weight update rule",
+        "weight updates",
+        "gradient based update",
+        "negative gradient step",
+        "optimization step"
+      ],
+      "strong_aliases": [
+        "gradient descent",
+        "gradient descent update rule",
+        "gradient descent update",
+        "gradient descent step",
+        "gradient step",
+        "steepest descent",
+        "method of steepest descent"
+      ],
+      "context_terms": [
+        "learning rate",
+        "step size",
+        "gradient",
+        "derivative",
+        "minimum",
+        "minimize",
+        "loss",
+        "cost function",
+        "slope",
+        "iteration",
+        "converge",
+        "convergence",
+        "parameter",
+        "weights",
+        "θ",
+        "α",
+        "η",
+        "∇"
+      ],
+      "min_context_terms": 2,
+      "formula_patterns": [
+        "\\b(?:x|w|b|theta|params?|weights?)(?:_?(?:\\{?t\\+1\\}?|new|next|t|old|prev))?\\s*(?::=|=|←|<-|→|->)\\s*(?:x|w|b|theta|params?|weights?)(?:_?(?:\\{?t\\}?|old|prev|new))?\\s*-\\s*(?:alpha|eta|lr|learning[ _]rate)\\s*(?:\\*|×|·|\\\\cdot)?\\s*(?:grad|gradient|nabla|f'|d\\w+/d\\w+|dl\\b|dj\\b|g\\b)",
+        "-\\s*(?:alpha|eta|lr|learning[ _]rate)\\s*(?:\\*|×|·)?\\s*(?:grad|gradient|nabla)",
+        "\\b(?:subtract|subtracting|minus)\\b[^.]{0,40}\\blearning rate\\b[^.]{0,30}\\bgradient\\b",
+        "\\b(?:opposite|against)\\s+(?:the\\s+)?(?:direction\\s+(?:of|to)\\s+)?(?:the\\s+)?gradient\\b",
+        "\\bnegative\\s+(?:of\\s+the\\s+)?gradient\\b"
+      ],
+      "exclude_terms": [
+        "gradient boosting",
+        "gradient boosted",
+        "gradient boosted trees",
+        "xgboost",
+        "css gradient",
+        "linear gradient",
+        "color gradient",
+        "gradient background",
+        "gradient fill",
+        "gradient tape",
+        "policy gradient",
+        "gradient of a vector field",
+        "temperature gradient",
+        "gradient of a road"
+      ],
+      "variant_terms": [
+        "stochastic gradient descent",
+        "sgd",
+        "mini batch gradient descent",
+        "batch gradient descent",
+        "gradient ascent",
+        "momentum",
+        "adam",
+        "adagrad",
+        "rmsprop",
+        "newton s method",
+        "conjugate gradient",
+        "coordinate descent",
+        "backpropagation"
+      ],
+      "supported_threshold": 0.7,
+      "ambiguous_margin": 0.15
+    },
+    "probability": {
+      "canonical_concept_id": "conditional_probability",
+      "canonical_name": "Conditional probability",
+      "aliases": [
+        "conditional probability",
+        "conditional probabilities",
+        "p(a|b)",
+        "p(b|a)",
+        "probability of a given b",
+        "probability given",
+        "given that",
+        "conditioning on an event",
+        "conditional event"
+      ],
+      "strong_aliases": [
+        "conditional probability",
+        "conditional probabilities",
+        "p(a|b)"
+      ],
+      "context_terms": [
+        "sample space",
+        "event",
+        "outcome",
+        "outcomes",
+        "given",
+        "joint",
+        "intersection",
+        "p(a and b)",
+        "p(b)",
+        "probability",
+        "two way table",
+        "contingency table",
+        "frequency table",
+        "independent",
+        "mutually exclusive",
+        "conditioning",
+        "reduced sample space",
+        "restricted sample space"
+      ],
+      "min_context_terms": 2,
+      "formula_patterns": [
+        "\\bp\\s*\\(\\s*\\w+\\s*[|∣]\\s*\\w+\\s*\\)",
+        "\\bp\\s*\\(\\s*\\w+\\s*(?:and|∩|,|\\^)\\s*\\w+\\s*\\)\\s*/\\s*p\\s*\\(",
+        "\\bprobability\\s+of\\s+\\w+(?:\\s+\\w+){0,3}?\\s+given\\s+(?:that\\s+)?\\w+"
+      ],
+      "exclude_terms": [
+        "probability density",
+        "density function",
+        "continuous random variable",
+        "conditional statement",
+        "conditional operator",
+        "conditional formatting",
+        "conditional random field",
+        "conditional expression",
+        "if else",
+        "sigma algebra",
+        "measure theory"
+      ],
+      "variant_terms": [
+        "bayes theorem",
+        "bayes rule",
+        "bayesian",
+        "naive bayes",
+        "posterior probability",
+        "law of total probability",
+        "conditional expectation",
+        "conditional independence",
+        "conditional distribution",
+        "markov chain"
+      ],
+      "supported_threshold": 0.7,
+      "ambiguous_margin": 0.15
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Development and CI only. Never installed in the production image.
+-r requirements.txt
+pytest==9.2.0
+pytest-asyncio==1.5.0
+# Audit tool, not pinned (not installed in backend\.venv-clean, so no verified version): pin after first install.
+pip-audit

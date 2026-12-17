@@ -1,0 +1,11 @@
+﻿/openapi.json 200 {}
+/docs 404 {}
+/redoc 404 {}
+/api/v1/health 200 {}
+cors evil origin: 400 None
+cors allowed origin: 200 https://example.vercel.app
+create: 201 ['session_id', 'state', 'token']
+no token: 401
+wrong token: 401
+cross-session token: 404
+malformed json: 422 {"error":{"code":"validation_error","message":"Invalid request: body.1","retryable":false,"fallback":null}}

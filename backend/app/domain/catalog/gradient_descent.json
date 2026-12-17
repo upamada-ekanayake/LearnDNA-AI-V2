@@ -1,0 +1,124 @@
+{
+  "id": "gradient_descent",
+  "version": 1,
+  "author_estimated": true,
+  "note": "All priors and likelihoods are author-estimated, not measured from data.",
+  "template": "gd_quadratic",
+  "concept_keywords": ["gradient descent", "learning rate", "derivative", "update rule"],
+  "demo_problem": {"c": 3, "x0": 5, "lr": 0.1},
+  "worked_example": {
+    "c": 1,
+    "x0": 4,
+    "lr": 0.25,
+    "steps_md": "Take f(x) = (x - 1)^2, start at x0 = 4, learning rate 0.25.\n\n1. Derivative: f'(x) = 2(x - 1), so f'(4) = 2 * (4 - 1) = 6.\n2. Step size: 0.25 * 6 = 1.5.\n3. Move against the gradient: x1 = 4 - 1.5 = 2.5.\n\nThe point moved from 4 to 2.5, closer to the minimum at x = 1."
+  },
+  "hypotheses": [
+    {"code": "DERIV_ERROR", "label": "Derivative slip", "description": "Difficulty computing the derivative of a squared term, for example a wrong sign or a missed chain rule factor.", "prior": 0.30},
+    {"code": "UPDATE_DIRECTION", "label": "Update direction", "description": "Moves along the gradient (uphill) instead of against it.", "prior": 0.30},
+    {"code": "LR_MISUSE", "label": "Learning rate use", "description": "Leaves out the learning rate or applies it incorrectly when scaling the step.", "prior": 0.15},
+    {"code": "ARITHMETIC_SLIP", "label": "Arithmetic slip", "description": "The idea is right but a multiplication or subtraction went wrong.", "prior": 0.15},
+    {"code": "OTHER", "label": "Something else", "description": "A cause not covered by the other options.", "prior": 0.10}
+  ],
+  "answer_likelihoods": {
+    "uphill": {"DERIV_ERROR": 0.50, "UPDATE_DIRECTION": 0.50, "LR_MISUSE": 0.02, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+    "no_lr": {"DERIV_ERROR": 0.05, "UPDATE_DIRECTION": 0.05, "LR_MISUSE": 0.60, "ARITHMETIC_SLIP": 0.10, "OTHER": 0.10},
+    "other_wrong": {"DERIV_ERROR": 0.30, "UPDATE_DIRECTION": 0.15, "LR_MISUSE": 0.20, "ARITHMETIC_SLIP": 0.40, "OTHER": 0.50}
+  },
+  "claim_likelihoods": {
+    "deriv_wrong": {"DERIV_ERROR": 0.50, "UPDATE_DIRECTION": 0.15, "LR_MISUSE": 0.10, "ARITHMETIC_SLIP": 0.10, "OTHER": 0.20},
+    "deriv_right_add": {"DERIV_ERROR": 0.10, "UPDATE_DIRECTION": 0.55, "LR_MISUSE": 0.10, "ARITHMETIC_SLIP": 0.10, "OTHER": 0.15},
+    "deriv_right_subtract_result_wrong": {"DERIV_ERROR": 0.05, "UPDATE_DIRECTION": 0.05, "LR_MISUSE": 0.25, "ARITHMETIC_SLIP": 0.50, "OTHER": 0.15}
+  },
+  "probes": [
+    {
+      "id": "P_DERIV",
+      "template": "derivative_at",
+      "prompt": "For f(x) = (x - {c})^2, what is f'(x) at x = {x0}?",
+      "outcomes": {
+        "correct": {"DERIV_ERROR": 0.05, "UPDATE_DIRECTION": 0.95, "LR_MISUSE": 0.90, "ARITHMETIC_SLIP": 0.70, "OTHER": 0.40},
+        "sign_flipped": {"DERIV_ERROR": 0.65, "UPDATE_DIRECTION": 0.02, "LR_MISUSE": 0.03, "ARITHMETIC_SLIP": 0.10, "OTHER": 0.10},
+        "other_wrong": {"DERIV_ERROR": 0.30, "UPDATE_DIRECTION": 0.03, "LR_MISUSE": 0.07, "ARITHMETIC_SLIP": 0.20, "OTHER": 0.50},
+        "dont_know": {"DERIV_ERROR": 1.0, "UPDATE_DIRECTION": 1.0, "LR_MISUSE": 1.0, "ARITHMETIC_SLIP": 1.0, "OTHER": 1.0}
+      }
+    },
+    {
+      "id": "P_DIRECTION",
+      "template": "update_step",
+      "prompt": "At x = {x0} the gradient is {g} and the learning rate is {lr}. What is x after one gradient descent step?",
+      "outcomes": {
+        "correct": {"DERIV_ERROR": 0.90, "UPDATE_DIRECTION": 0.05, "LR_MISUSE": 0.60, "ARITHMETIC_SLIP": 0.60, "OTHER": 0.35},
+        "moved_uphill": {"DERIV_ERROR": 0.03, "UPDATE_DIRECTION": 0.90, "LR_MISUSE": 0.05, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.15},
+        "other_wrong": {"DERIV_ERROR": 0.07, "UPDATE_DIRECTION": 0.05, "LR_MISUSE": 0.35, "ARITHMETIC_SLIP": 0.35, "OTHER": 0.50},
+        "dont_know": {"DERIV_ERROR": 1.0, "UPDATE_DIRECTION": 1.0, "LR_MISUSE": 1.0, "ARITHMETIC_SLIP": 1.0, "OTHER": 1.0}
+      }
+    },
+    {
+      "id": "P_LR",
+      "template": "step_size",
+      "prompt": "The gradient is {g} and the learning rate is {lr}. How far does x move in one gradient descent step (the size of the step)?",
+      "outcomes": {
+        "correct": {"DERIV_ERROR": 0.80, "UPDATE_DIRECTION": 0.80, "LR_MISUSE": 0.10, "ARITHMETIC_SLIP": 0.60, "OTHER": 0.40},
+        "ignored_lr": {"DERIV_ERROR": 0.05, "UPDATE_DIRECTION": 0.05, "LR_MISUSE": 0.80, "ARITHMETIC_SLIP": 0.10, "OTHER": 0.10},
+        "other_wrong": {"DERIV_ERROR": 0.15, "UPDATE_DIRECTION": 0.15, "LR_MISUSE": 0.10, "ARITHMETIC_SLIP": 0.30, "OTHER": 0.50},
+        "dont_know": {"DERIV_ERROR": 1.0, "UPDATE_DIRECTION": 1.0, "LR_MISUSE": 1.0, "ARITHMETIC_SLIP": 1.0, "OTHER": 1.0}
+      }
+    },
+    {
+      "id": "P_ARITH",
+      "template": "arithmetic",
+      "prompt": "Compute {x0} - {lr} * ({g}).",
+      "outcomes": {
+        "correct": {"DERIV_ERROR": 0.80, "UPDATE_DIRECTION": 0.80, "LR_MISUSE": 0.80, "ARITHMETIC_SLIP": 0.15, "OTHER": 0.60},
+        "other_wrong": {"DERIV_ERROR": 0.20, "UPDATE_DIRECTION": 0.20, "LR_MISUSE": 0.20, "ARITHMETIC_SLIP": 0.85, "OTHER": 0.40},
+        "dont_know": {"DERIV_ERROR": 1.0, "UPDATE_DIRECTION": 1.0, "LR_MISUSE": 1.0, "ARITHMETIC_SLIP": 1.0, "OTHER": 1.0}
+      }
+    }
+  ],
+  "lessons": {
+    "DERIV_ERROR": {
+      "title": "Differentiating a squared term",
+      "body_md": "To find the slope of f(x) = (x - c)^2, use the power rule together with the chain rule.\n\n- Power rule: the derivative of u^2 is 2u.\n- Chain rule: multiply by the derivative of the inside. Here u = x - c, and its derivative is 1.\n\nSo f'(x) = 2(x - c). The sign of the result follows the sign of (x - c). If x is to the right of c, the slope is positive. If x is to the left of c, the slope is negative.\n\nExample: for f(x) = (x - 1)^2 at x = 4, f'(4) = 2 * (4 - 1) = 6. Check the sign: 4 is right of 1, so the function rises as x grows, and a positive slope fits.\n\nA quick self-check: substitute your x into (x - c) first, then double it. Do not change the sign of the result unless x is below c.",
+      "practice": [
+        {"template": "derivative_at", "hint": "Compute x - c first, then double it."},
+        {"template": "derivative_at", "hint": "If x is below c, the slope should be negative."},
+        {"template": "derivative_at", "hint": "The derivative of the inside (x - c) is 1, so only the factor 2 appears."}
+      ]
+    },
+    "UPDATE_DIRECTION": {
+      "title": "Move against the gradient",
+      "body_md": "The gradient points in the direction where the function increases fastest. To lower the function, step the opposite way.\n\nThe update rule is:\n\nx_new = x_old - lr * gradient\n\nThe minus sign is the important part. With a positive gradient, x decreases. With a negative gradient, x increases.\n\nExample: at x = 4 the gradient is 6 and lr = 0.25. The new x is 4 - 0.25 * 6 = 2.5. The value went down, toward the minimum at x = 1.\n\nIf you add instead, you get 4 + 1.5 = 5.5. That is farther from the minimum, and the function value goes up.\n\nA quick self-check: after each step, ask whether the new point is closer to the bottom of the bowl. If it is not, the direction of the step is probably wrong.",
+      "practice": [
+        {"template": "update_step", "hint": "Subtract lr times the gradient from x."},
+        {"template": "update_step", "hint": "The new x should be closer to c than the old x."},
+        {"template": "update_step", "hint": "A positive gradient means x should go down."}
+      ]
+    },
+    "LR_MISUSE": {
+      "title": "What the learning rate does",
+      "body_md": "The learning rate lr scales the step. Without it, each move would be as large as the gradient itself, which can overshoot the minimum.\n\nStep size = lr * gradient.\n\nExample: the gradient is 6 and lr = 0.25. The step size is 0.25 * 6 = 1.5. The step is not 6.\n\nA small lr gives small, careful steps. A large lr gives big steps and may jump past the minimum. For f(x) = (x - c)^2, an lr above 1 makes each step overshoot by more than the distance it covers, so the points move away from c.\n\nWhen you work a step, do it in two parts. First compute lr * gradient. Then subtract that amount from x. Writing the two parts on separate lines helps you avoid dropping lr by mistake.",
+        "practice": [
+        {"template": "step_size", "hint": "Multiply the gradient by lr before you use it."},
+        {"template": "step_size", "hint": "A smaller lr means a smaller step for the same gradient."},
+        {"template": "update_step", "hint": "Compute lr * gradient on its own line, then subtract."}
+      ]
+    },
+    "ARITHMETIC_SLIP": {
+      "title": "Careful arithmetic in an update",
+      "body_md": "Sometimes the method is right and a calculation slips. In an update such as a - b * c, the order of operations matters: multiply first, then subtract.\n\nExample: 5 - 0.1 * 4. First 0.1 * 4 = 0.4. Then 5 - 0.4 = 4.6. A common slip is to compute (5 - 0.1) * 4 = 19.6, which changes the meaning.\n\nHabits that help:\n\n- Write each operation on its own line.\n- Multiply before you subtract.\n- Estimate the answer first. If lr is small, x should change only a little.\n- Re-check the sign of each number you copy.\n\nIf you get the method right but the number off, this is the area to practice. The practice items below use small numbers so you can focus on the order of steps.",
+      "practice": [
+        {"template": "arithmetic", "hint": "Multiply first, then subtract."},
+        {"template": "arithmetic", "hint": "Estimate the size of the answer before you calculate."},
+        {"template": "arithmetic", "hint": "Write the product on its own line."}
+      ]
+    },
+    "OTHER": {
+      "title": "Review the whole procedure",
+      "body_md": "Your answers did not match a single clear pattern, so it helps to walk through a full gradient descent step slowly.\n\n1. Write the function, for example f(x) = (x - 1)^2.\n2. Find the derivative: f'(x) = 2(x - 1).\n3. Evaluate it at the current x. At x = 4 this gives 6.\n4. Multiply by the learning rate. With lr = 0.25 this gives 1.5.\n5. Subtract from x: 4 - 1.5 = 2.5.\n\nRepeat the steps and watch x approach the minimum at x = 1.\n\nIf one step feels unclear, say which one, and revisit that part of your material. The tutor's guess about the cause is a rough estimate, so use it as a starting point and not as a final answer.",
+      "practice": [
+        {"template": "derivative_at", "hint": "Start with the derivative of the squared term."},
+        {"template": "update_step", "hint": "Then apply x - lr * gradient."},
+        {"template": "arithmetic", "hint": "Check the final arithmetic one operation at a time."}
+      ]
+    }
+  }
+}

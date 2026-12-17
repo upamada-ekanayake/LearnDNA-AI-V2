@@ -1,0 +1,13 @@
+﻿
+> learndna-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 <repo>/frontend
+
+
+ Test Files  49 passed (49)
+      Tests  375 passed (375)
+   Start at  21:00:28
+   Duration  20.70s (transform 6.44s, setup 5.71s, import 18.12s, tests 50.42s, environment 28.05s)
+

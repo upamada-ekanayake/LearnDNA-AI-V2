@@ -1,0 +1,146 @@
+{
+  "id": "probability",
+  "version": 1,
+  "author_estimated": true,
+  "note": "All priors and likelihoods are author-estimated, not measured from data.",
+  "template": "cond_prob_table",
+  "concept_keywords": ["conditional probability", "sample space", "joint probability", "given that", "independent events"],
+  "demo_problem": {"n_ab": 15, "n_a_nb": 5, "n_na_b": 15, "n_na_nb": 15, "N": 50, "ctx": 0},
+  "worked_example": {
+    "n_ab": 12,
+    "n_a_nb": 18,
+    "n_na_b": 8,
+    "n_na_nb": 22,
+    "N": 60,
+    "ctx": 1,
+    "steps_md": "A clinic reviewed 60 patients. 30 recovered within a week (A), 20 followed the exercise plan (B), and 12 did both.\n\n1. Given B, only the 20 patients who followed the plan are possible. That is the reduced sample space.\n2. Count the outcomes in both A and B: 12.\n3. P(A | B) = P(A and B) / P(B) = 12 / 20 = 0.6.\n\nThe reverse question, P(B | A) = 12 / 30 = 0.4, uses a different group, so it is a different number."
+  },
+  "hypotheses": [
+    {"code": "CONDITIONAL_REVERSED", "label": "Reversed condition", "description": "Computes P(B | A) when asked for P(A | B), so the wrong event is treated as the given one.", "prior": 0.30},
+    {"code": "WRONG_SAMPLE_SPACE", "label": "Wrong sample space", "description": "Divides by the whole group or by another group instead of the outcomes where B happened.", "prior": 0.30},
+    {"code": "INDEPENDENCE_EXCLUSIVE_CONFUSION", "label": "Independent versus exclusive", "description": "Treats independent events and mutually exclusive events as the same, or uses the product rule when events are dependent.", "prior": 0.20},
+    {"code": "ARITHMETIC_SLIP", "label": "Arithmetic slip", "description": "The idea is right but a division or rounding step went wrong.", "prior": 0.10},
+    {"code": "OTHER", "label": "Something else", "description": "A cause not covered by the other options.", "prior": 0.10}
+  ],
+  "labels": {
+    "CONDITIONAL_REVERSED": {"cause": "Swapping which event is given", "description": "You may be reading P(A | B) as if the condition were A instead of B."},
+    "WRONG_SAMPLE_SPACE": {"cause": "Dividing by the wrong group", "description": "You may be dividing by a group other than the outcomes where B happened."},
+    "INDEPENDENCE_EXCLUSIVE_CONFUSION": {"cause": "Mixing up independent and mutually exclusive", "description": "You may be treating independent events and mutually exclusive events as if they were the same thing."},
+    "ARITHMETIC_SLIP": {"cause": "A calculation slip", "description": "The method looks right, but a number went wrong in the arithmetic."},
+    "OTHER": {"cause": "Something else", "description": "Your answers do not match one clear pattern yet."}
+  },
+  "answer_likelihoods": {
+    "reversed": {"CONDITIONAL_REVERSED": 0.55, "WRONG_SAMPLE_SPACE": 0.04, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.04, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+    "whole_sample": {"CONDITIONAL_REVERSED": 0.03, "WRONG_SAMPLE_SPACE": 0.50, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.08, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+    "complement_sample": {"CONDITIONAL_REVERSED": 0.03, "WRONG_SAMPLE_SPACE": 0.50, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.03, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+    "independence_product": {"CONDITIONAL_REVERSED": 0.03, "WRONG_SAMPLE_SPACE": 0.05, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.55, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+    "exclusive_sum": {"CONDITIONAL_REVERSED": 0.02, "WRONG_SAMPLE_SPACE": 0.03, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.50, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+    "ambiguous_wrong": {"CONDITIONAL_REVERSED": 0.50, "WRONG_SAMPLE_SPACE": 0.50, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.04, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+    "other_wrong": {"CONDITIONAL_REVERSED": 0.20, "WRONG_SAMPLE_SPACE": 0.20, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.20, "ARITHMETIC_SLIP": 0.40, "OTHER": 0.50}
+  },
+  "claim_likelihoods": {
+    "denominator_event_a": {"CONDITIONAL_REVERSED": 0.50, "WRONG_SAMPLE_SPACE": 0.20, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.10, "ARITHMETIC_SLIP": 0.10, "OTHER": 0.15},
+    "denominator_other_group": {"CONDITIONAL_REVERSED": 0.10, "WRONG_SAMPLE_SPACE": 0.55, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.10, "ARITHMETIC_SLIP": 0.10, "OTHER": 0.15},
+    "denominator_ambiguous": {"CONDITIONAL_REVERSED": 0.40, "WRONG_SAMPLE_SPACE": 0.40, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.10, "ARITHMETIC_SLIP": 0.10, "OTHER": 0.15},
+    "marginal_counts": {"CONDITIONAL_REVERSED": 0.05, "WRONG_SAMPLE_SPACE": 0.10, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.55, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.15},
+    "counts_wrong": {"CONDITIONAL_REVERSED": 0.10, "WRONG_SAMPLE_SPACE": 0.15, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.10, "ARITHMETIC_SLIP": 0.30, "OTHER": 0.40},
+    "ratio_slip": {"CONDITIONAL_REVERSED": 0.05, "WRONG_SAMPLE_SPACE": 0.05, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.05, "ARITHMETIC_SLIP": 0.60, "OTHER": 0.15}
+  },
+  "probes": [
+    {
+      "id": "P_SPACE",
+      "template": "reduced_space",
+      "prompt": "{context}\n\n{table}\n\nWe are told that event B happened (B: the {unit_one} {B_name}). How many {unit} are in the reduced sample space?",
+      "outcomes": {
+        "correct": {"CONDITIONAL_REVERSED": 0.90, "WRONG_SAMPLE_SPACE": 0.05, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.80, "ARITHMETIC_SLIP": 0.70, "OTHER": 0.35},
+        "whole_group": {"CONDITIONAL_REVERSED": 0.02, "WRONG_SAMPLE_SPACE": 0.40, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.05, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.15},
+        "complement_group": {"CONDITIONAL_REVERSED": 0.02, "WRONG_SAMPLE_SPACE": 0.40, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.05, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+        "other_wrong": {"CONDITIONAL_REVERSED": 0.06, "WRONG_SAMPLE_SPACE": 0.15, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.10, "ARITHMETIC_SLIP": 0.20, "OTHER": 0.40},
+        "dont_know": {"CONDITIONAL_REVERSED": 1.0, "WRONG_SAMPLE_SPACE": 1.0, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 1.0, "ARITHMETIC_SLIP": 1.0, "OTHER": 1.0}
+      }
+    },
+    {
+      "id": "P_REVERSE",
+      "template": "reverse_cond",
+      "prompt": "{context}\n\n{table}\n\nCompute P(B | A), the probability of B given A, as a decimal rounded to 3 places.",
+      "outcomes": {
+        "correct": {"CONDITIONAL_REVERSED": 0.05, "WRONG_SAMPLE_SPACE": 0.05, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.35, "ARITHMETIC_SLIP": 0.55, "OTHER": 0.30},
+        "reversed": {"CONDITIONAL_REVERSED": 0.80, "WRONG_SAMPLE_SPACE": 0.03, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.08, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+        "whole_sample": {"CONDITIONAL_REVERSED": 0.02, "WRONG_SAMPLE_SPACE": 0.45, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.07, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+        "complement_sample": {"CONDITIONAL_REVERSED": 0.02, "WRONG_SAMPLE_SPACE": 0.35, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.03, "ARITHMETIC_SLIP": 0.03, "OTHER": 0.05},
+        "marginal": {"CONDITIONAL_REVERSED": 0.02, "WRONG_SAMPLE_SPACE": 0.02, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.35, "ARITHMETIC_SLIP": 0.02, "OTHER": 0.05},
+        "other_wrong": {"CONDITIONAL_REVERSED": 0.09, "WRONG_SAMPLE_SPACE": 0.10, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.12, "ARITHMETIC_SLIP": 0.30, "OTHER": 0.40},
+        "dont_know": {"CONDITIONAL_REVERSED": 1.0, "WRONG_SAMPLE_SPACE": 1.0, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 1.0, "ARITHMETIC_SLIP": 1.0, "OTHER": 1.0}
+      }
+    },
+    {
+      "id": "P_INDEP",
+      "template": "independence_gap",
+      "prompt": "{context}\n\n{table}\n\nCompute P(A) * P(B) - P(A and B) as a decimal rounded to 3 places. A negative answer is allowed.",
+      "outcomes": {
+        "correct": {"CONDITIONAL_REVERSED": 0.80, "WRONG_SAMPLE_SPACE": 0.80, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.05, "ARITHMETIC_SLIP": 0.55, "OTHER": 0.30},
+        "zero": {"CONDITIONAL_REVERSED": 0.04, "WRONG_SAMPLE_SPACE": 0.04, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.50, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+        "product_only": {"CONDITIONAL_REVERSED": 0.03, "WRONG_SAMPLE_SPACE": 0.03, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.35, "ARITHMETIC_SLIP": 0.05, "OTHER": 0.10},
+        "other_wrong": {"CONDITIONAL_REVERSED": 0.13, "WRONG_SAMPLE_SPACE": 0.13, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.10, "ARITHMETIC_SLIP": 0.35, "OTHER": 0.50},
+        "dont_know": {"CONDITIONAL_REVERSED": 1.0, "WRONG_SAMPLE_SPACE": 1.0, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 1.0, "ARITHMETIC_SLIP": 1.0, "OTHER": 1.0}
+      }
+    },
+    {
+      "id": "P_ARITH",
+      "template": "ratio_arithmetic",
+      "prompt": "Compute {a} / ({a} + {b}) as a decimal rounded to 3 places.",
+      "outcomes": {
+        "correct": {"CONDITIONAL_REVERSED": 0.80, "WRONG_SAMPLE_SPACE": 0.80, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.80, "ARITHMETIC_SLIP": 0.15, "OTHER": 0.60},
+        "other_wrong": {"CONDITIONAL_REVERSED": 0.20, "WRONG_SAMPLE_SPACE": 0.20, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 0.20, "ARITHMETIC_SLIP": 0.85, "OTHER": 0.40},
+        "dont_know": {"CONDITIONAL_REVERSED": 1.0, "WRONG_SAMPLE_SPACE": 1.0, "INDEPENDENCE_EXCLUSIVE_CONFUSION": 1.0, "ARITHMETIC_SLIP": 1.0, "OTHER": 1.0}
+      }
+    }
+  ],
+  "lessons": {
+    "CONDITIONAL_REVERSED": {
+      "title": "Which event is the condition?",
+      "body_md": "P(A | B) is read as the probability of A given B. The event after the bar is the condition. It tells you which group you are looking at. P(A | B) and P(B | A) usually have different values, so the order matters.\n\nP(A | B) = P(A and B) / P(B)\n\nThe bottom number is the total for the condition B, not for A.\n\nExample: 30 patients recovered (A), 20 followed the plan (B), and 12 did both. P(recovered | followed) = 12 / 20 = 0.6, because we look only at the 20 who followed the plan. The reverse, P(followed | recovered) = 12 / 30 = 0.4, answers a different question.\n\nA quick self-check: say the question aloud with the word given. Find the words after given and use only that group as the bottom number. Then ask whether your answer describes the group you chose.",
+      "practice": [
+        {"template": "reverse_cond", "hint": "The event after the bar is the group you divide by."},
+        {"template": "cond_prob_table", "hint": "Find the total for the event after the word given."},
+        {"template": "cond_prob_table", "hint": "Compare your fraction with the reverse fraction. They use different totals."}
+      ]
+    },
+    "WRONG_SAMPLE_SPACE": {
+      "title": "Shrink the sample space to the condition",
+      "body_md": "When you are told that B happened, the outcomes outside B are no longer possible. The sample space shrinks to the outcomes in B. This is the reduced sample space.\n\nThe bottom number of P(A | B) is the size of the reduced sample space, which is the total of the B row or column. It is not the whole group, and it is not the group where B did not happen.\n\nP(A | B) = P(A and B) / P(B) = (count of A and B) / (count of B)\n\nExample: a clinic reviewed 60 patients. 20 followed the plan (B) and 12 of those also recovered (A). The whole group has 60 patients, but given B we only look at the 20. So P(A | B) = 12 / 20 = 0.6. Dividing by 60 would give 0.2, which is P(A and B), a different quantity.\n\nA quick self-check: circle the group named after the word given. Count only that group for the bottom number. The top number is how many of them also have A.",
+      "practice": [
+        {"template": "reduced_space", "hint": "Add the cells of the row or column for B."},
+        {"template": "cond_prob_table", "hint": "The bottom number is the total for B, not the total of the table."},
+        {"template": "reduced_space", "hint": "Outcomes where B did not happen are removed."}
+      ]
+    },
+    "INDEPENDENCE_EXCLUSIVE_CONFUSION": {
+      "title": "Independent is not the same as mutually exclusive",
+      "body_md": "These two words describe different ideas.\n\nMutually exclusive: the events cannot happen together, so P(A and B) = 0, and P(A or B) = P(A) + P(B).\n\nIndependent: knowing one event does not change the probability of the other, so P(A | B) = P(A) and P(A and B) = P(A) * P(B).\n\nIf two events are mutually exclusive and both can happen on their own, they are not independent, because knowing that one happened tells you the other did not.\n\nFor events that overlap, P(A or B) = P(A) + P(B) - P(A and B). The product rule P(A and B) = P(A) * P(B) holds only for independent events. To test it, compute P(A) * P(B) and compare it with P(A and B) from the table. If they differ, the events are dependent, and you find the conditional probability with P(A | B) = P(A and B) / P(B).\n\nExample: P(A) = 0.5, P(B) = 0.3333 and P(A and B) = 0.2. The product is 0.1667, which is not 0.2, so the events are not independent.",
+      "practice": [
+        {"template": "independence_gap", "hint": "Compute P(A) and P(B) from the totals, then multiply."},
+        {"template": "independence_gap", "hint": "A result of zero means independent. Any other value means dependent."},
+        {"template": "cond_prob_table", "hint": "Use the counts. Do not multiply P(A) by P(B) here."}
+      ]
+    },
+    "ARITHMETIC_SLIP": {
+      "title": "Careful arithmetic with fractions",
+      "body_md": "You chose the right counts, but the calculation went wrong. Work in two steps.\n\nStep 1: write the fraction from the table, for example 12 / 20.\nStep 2: divide the top by the bottom and round to 3 decimal places. 12 / 20 = 0.6.\n\nHabits that help:\n\n- Write the fraction before you use a calculator.\n- Check that the top number is not larger than the bottom number. A probability stays between 0 and 1.\n- Divide top by bottom, not bottom by top.\n- Round only at the end.\n\nExample: 7 / 24 = 0.29166, which rounds to 0.292.\n\nIn P(A | B) = P(A and B) / P(B), the slash means divide. The practice items below use pure number work so you can focus on the division and the rounding.",
+      "practice": [
+        {"template": "ratio_arithmetic", "hint": "Add the two numbers for the bottom first."},
+        {"template": "ratio_arithmetic", "hint": "The answer must be between 0 and 1."},
+        {"template": "ratio_arithmetic", "hint": "Round to 3 decimal places only at the end."}
+      ]
+    },
+    "OTHER": {
+      "title": "Walk through the whole method",
+      "body_md": "Your answers did not show one clear pattern, so walk through the full method slowly.\n\n1. Name the events. A is what you want. B is what you are told, the words after given.\n2. Find the reduced sample space: the total for B in the table.\n3. Count the outcomes that are in both A and B.\n4. Divide: P(A | B) = P(A and B) / P(B) = (count of A and B) / (count of B).\n5. Check that the answer is between 0 and 1 and round to 3 decimal places.\n\nExample: with 12 recovered patients among the 20 who followed the plan, P(recovered | followed) = 12 / 20 = 0.6.\n\nIf one step feels unclear, say which one and look at the matching part of your material. The tutor's guess about the cause is a rough estimate, so use it as a starting point and not as a final answer.",
+      "practice": [
+        {"template": "reduced_space", "hint": "Start with the total for the event you are given."},
+        {"template": "cond_prob_table", "hint": "Count A and B together, then divide by the total for B."},
+        {"template": "ratio_arithmetic", "hint": "Check the final division one step at a time."}
+      ]
+    }
+  }
+}

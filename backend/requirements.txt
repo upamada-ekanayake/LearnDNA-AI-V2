@@ -1,0 +1,9 @@
+# Runtime dependencies (direct pins). The production image installs requirements-prod.txt, which adds the transitive pins.
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.34
+pypdf==7.4.0
+networkx==3.7
+httpx==0.28.1

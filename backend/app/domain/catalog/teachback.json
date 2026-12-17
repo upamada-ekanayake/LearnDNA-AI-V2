@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "note": "Rules for teach-back feedback. Patterns are regular expressions run on the student's text after lowercasing and mapping unicode minus signs to '-'. All wording is author-estimated. Teach-back is an assisted reflection and never counts as mastery evidence.",
+  "families": {
+    "gradient_descent": {
+      "min_length": 40,
+      "essential_ideas": [
+        {
+          "id": "gradient_meaning",
+          "label": "The gradient is the slope and points toward the fastest increase",
+          "weight": 0.2,
+          "patterns": [
+            "\\b(?:gradient|derivative)\\b[^.]{0,40}\\b(?:slope|steepest|uphill|rate of change|fastest (?:increase|growth)|increases? fastest)",
+            "\\bslope\\b[^.]{0,30}\\b(?:gradient|derivative|function|curve)\\b",
+            "\\bpoints?\\s+(?:uphill|in the direction (?:in which|where) the function increases)"
+          ]
+        },
+        {
+          "id": "move_against_gradient",
+          "label": "Each step moves against the gradient (subtract it)",
+          "weight": 0.35,
+          "patterns": [
+            "\\bsubtract(?:s|ing|ed)?\\b[^.]{0,50}\\b(?:gradient|derivative|lr|learning rate)\\b",
+            "\\b(?:against|opposite)\\s+(?:to\\s+|of\\s+)?(?:the\\s+)?(?:direction\\s+(?:of\\s+)?(?:the\\s+)?)?(?:gradient|derivative)",
+            "\\bx_?new\\s*=\\s*x_?old\\s*-\\s*lr",
+            "(?:x|w|θ|theta|params?|weights?)(?:_?\\w+)?\\s*(?::=|=|←|<-|→)\\s*(?:x|w|θ|theta|params?|weights?)(?:_?\\w+)?\\s*-\\s*(?:α|η|alpha|eta|lr|learning rate)"
+          ]
+        },
+        {
+          "id": "learning_rate_scales_step",
+          "label": "The learning rate scales the size of each step",
+          "weight": 0.25,
+          "patterns": [
+            "\\blearning rate\\b[^.]{0,40}\\b(?:scales?|scaling|controls?|decides|sets|determines|size of (?:the|each) step|step size|how (?:big|far|large))",
+            "\\b(?:step size|size of (?:the|each) step|how far (?:we|it) move)\\b[^.]{0,40}\\blearning rate\\b"
+          ]
+        },
+        {
+          "id": "repeat_until_minimum",
+          "label": "The update is repeated until the point settles near a minimum",
+          "weight": 0.2,
+          "patterns": [
+            "\\b(?:repeat|repeats|repeated|repeatedly|iterate|iterates|iteratively)\\b",
+            "\\bkeep\\s+(?:updating|stepping|going|repeating)\\b",
+            "\\buntil\\b[^.]{0,40}\\b(?:minimum|converge\\w*|bottom|gradient (?:is )?(?:close to |near )?zero)",
+            "\\bconverg\\w*",
+            "\\breach(?:es)?\\b[^.]{0,20}\\bminimum"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "code": "UPDATE_DIRECTION",
+          "label": "Adds the gradient",
+          "message": "The text says the gradient is added, which moves the point uphill. Gradient descent subtracts it.",
+          "patterns": [
+            "\\b(?:add|adds|adding)\\s+(?:the\\s+|a\\s+|it\\s+to\\s+)?(?:scaled\\s+)?(?:gradient|derivative|lr|learning rate)",
+            "\\bx_?new\\s*=\\s*x_?old\\s*\\+\\s*(?:lr|alpha|α|η)",
+            "\\b(?:move|moves|moving|step|steps|go|goes|going)\\s+(?:in\\s+the\\s+same\\s+direction\\s+(?:as|of)|along|with|in\\s+the\\s+direction\\s+of)\\s+the\\s+gradient",
+            "(?:x|w|θ|theta)\\w*\\s*(?::=|=|←)\\s*(?:x|w|θ|theta)\\w*\\s*\\+\\s*(?:α|η|alpha|eta|lr|learning rate)"
+          ]
+        },
+        {
+          "code": "LR_MISUSE",
+          "label": "Leaves out the learning rate",
+          "message": "The text leaves out or misuses the learning rate. The step is the learning rate times the gradient.",
+          "patterns": [
+            "\\b(?:ignore|ignores|ignoring|skip|skips|skipping|omit|omits|drop|drops|forget|forgets)\\s+(?:the\\s+)?learning rate",
+            "\\bstep\\s+(?:is|equals|=)\\s+(?:just\\s+|simply\\s+)?(?:the\\s+)?gradient\\b",
+            "\\blearning rate\\b[^.]{0,20}\\b(?:is not needed|isn't needed|does not matter|doesn't matter|is irrelevant|is optional)",
+            "\\b(?:bigger|larger|higher)\\s+learning rate\\b[^.]{0,30}\\balways\\b"
+          ]
+        },
+        {
+          "code": "DERIV_ERROR",
+          "label": "Derivative of a squared term",
+          "message": "The derivative of (x - c) squared is 2(x - c). The factor 2 is missing in the text.",
+          "patterns": [
+            "derivative of\\s*\\(?x\\s*-\\s*\\w+\\)?\\s*(?:\\^2|squared|²)\\s*(?:is|=|equals)\\s*(?:just\\s+)?\\(?x\\s*-\\s*\\w+\\)?(?!\\s*\\*|\\s*times|\\d)",
+            "\\b(?:forgot|forget|forgets|forgetting|ignore|ignores)\\s+(?:the\\s+)?(?:2|two|chain rule|power rule)\\b"
+          ]
+        },
+        {
+          "code": "ARITHMETIC_SLIP",
+          "label": "Order of operations",
+          "message": "The text subtracts before multiplying. Multiply the learning rate by the gradient first, then subtract.",
+          "patterns": [
+            "\\(\\s*(?:x|w|theta|θ)\\w*\\s*-\\s*(?:lr|alpha|α|η|learning rate)\\s*\\)\\s*\\*",
+            "\\bsubtract(?:s|ing)?\\s+first,?\\s+then\\s+multipl"
+          ]
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "update_direction",
+          "message": "The text says both that the gradient is subtracted and that it is added.",
+          "patterns_a": [
+            "\\bsubtract(?:s|ing|ed)?\\b[^.]{0,50}\\b(?:gradient|derivative|lr|learning rate)\\b",
+            "\\b(?:against|opposite)\\s+(?:to\\s+|of\\s+)?(?:the\\s+)?(?:direction\\s+(?:of\\s+)?(?:the\\s+)?)?(?:gradient|derivative)"
+          ],
+          "patterns_b": [
+            "\\b(?:add|adds|adding)\\s+(?:the\\s+|a\\s+|it\\s+to\\s+)?(?:scaled\\s+)?(?:gradient|derivative)",
+            "\\b(?:move|moves|moving|step|steps)\\s+(?:in\\s+the\\s+same\\s+direction\\s+(?:as|of)|along|with|in\\s+the\\s+direction\\s+of)\\s+the\\s+gradient"
+          ]
+        }
+      ],
+      "next_actions": {
+        "DERIV_ERROR": "Review the power rule and the chain rule for a squared term, then redo the derivative practice items.",
+        "UPDATE_DIRECTION": "Re-read the lesson on moving against the gradient, then try an update step where the gradient is negative.",
+        "LR_MISUSE": "Re-read the lesson on the learning rate and write the step as learning rate times gradient before you subtract.",
+        "ARITHMETIC_SLIP": "Practise the update with the multiplication on its own line, then the subtraction.",
+        "OTHER": "Walk through one full step: the derivative, the learning rate times it, then the subtraction.",
+        "_uncertain": "Try again with a few sentences in your own words: say what the gradient is, which way to move, and what the learning rate does.",
+        "_contradiction": "Two of your statements disagree. Decide which one you mean and rewrite that part.",
+        "_missing": "Add the missing ideas listed above and explain them in your own words.",
+        "_complete": "Good coverage of the main ideas. Try the independent practice question to check yourself."
+      }
+    },
+    "probability": {
+      "min_length": 40,
+      "essential_ideas": [
+        {
+          "id": "reduced_sample_space",
+          "label": "Knowing B shrinks the sample space to the outcomes in B",
+          "weight": 0.3,
+          "patterns": [
+            "reduced sample space",
+            "sample space\\s+(?:shrinks?|gets smaller|becomes smaller|is reduced|reduces)",
+            "shrinks?\\s+the\\s+sample space",
+            "\\b(?:only|just)\\s+(?:look|looking|consider|considering|count|counting)\\b[^.]{0,30}\\b(?:outcomes|cases|people|those)\\b[^.]{0,20}\\b(?:in|where|with|who)\\s+b\\b"
+          ]
+        },
+        {
+          "id": "conditional_formula",
+          "label": "P(A | B) = P(A and B) / P(B)",
+          "weight": 0.25,
+          "patterns": [
+            "p\\(\\s*a\\s*\\|\\s*b\\s*\\)\\s*=\\s*p\\(\\s*a\\s*(?:and|∩|,)\\s*b\\s*\\)\\s*/\\s*p\\(\\s*b\\s*\\)",
+            "\\b(?:joint|both|intersection|a and b)\\b[^.]{0,20}\\b(?:divided by|over)\\b[^.]{0,20}\\b(?:p\\(b\\)|b\\b|the given)",
+            "\\bdivid\\w*\\b[^.]{0,30}\\b(?:by|over)\\s+(?:the\\s+)?(?:total|number|count|size|probability)\\s+(?:of|for|in)\\s+(?:event\\s+)?b\\b"
+          ]
+        },
+        {
+          "id": "order_matters",
+          "label": "The order matters: P(A | B) is usually different from P(B | A)",
+          "weight": 0.25,
+          "patterns": [
+            "\\border\\s+(?:matters|is important|makes a difference)",
+            "p\\(\\s*a\\s*\\|\\s*b\\s*\\)\\s*(?:is\\s+)?(?:usually\\s+|often\\s+)?(?:different|not (?:equal|the same)|≠|!=)\\s*(?:from|to|than|as)?\\s*p\\(\\s*b\\s*\\|\\s*a\\s*\\)",
+            "\\bnot the same as p\\(\\s*b\\s*\\|"
+          ]
+        },
+        {
+          "id": "independent_vs_exclusive",
+          "label": "Independent events are different from mutually exclusive events",
+          "weight": 0.2,
+          "patterns": [
+            "independent[^.]{0,60}\\b(?:not|isn't|aren't|different|differ|unlike|versus)\\b[^.]{0,40}mutually exclusive",
+            "mutually exclusive[^.]{0,60}\\b(?:not|different|differ|unlike)\\b[^.]{0,30}independent",
+            "independent[^.]{0,60}(?:does not change|doesn't change|no effect|p\\(\\s*a and b\\s*\\)\\s*=\\s*p\\(\\s*a\\s*\\)\\s*\\*\\s*p\\(\\s*b\\s*\\))"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "code": "CONDITIONAL_REVERSED",
+          "label": "Treats P(A | B) and P(B | A) as the same",
+          "message": "The text treats P(A | B) and P(B | A) as the same. They use different groups, so they usually differ.",
+          "patterns": [
+            "p\\(\\s*(\\w)\\s*\\|\\s*(\\w)\\s*\\)\\s*(?:is|=|equals)\\s*(?:the same as\\s+|equal to\\s+)?p\\(\\s*\\2\\s*\\|\\s*\\1\\s*\\)",
+            "\\border\\s+(?:does not|doesn't|doesnt|is not|isn't)\\s+(?:matter|important)"
+          ]
+        },
+        {
+          "code": "WRONG_SAMPLE_SPACE",
+          "label": "Divides by the whole group",
+          "message": "The text divides by the whole group. The bottom number is the size of the reduced sample space, the outcomes in B.",
+          "patterns": [
+            "\\b(?:always\\s+)?divide\\w*\\s+by\\s+(?:the\\s+)?(?:total|whole|entire|overall)\\s+(?:number\\s+of\\s+)?(?:people|group|population|students|table|everyone)(?![^.]{0,25}\\b(?:in|for|where|with|who|that)\\s+(?:event\\s+)?b\\b)",
+            "denominator\\s+(?:is|=)\\s+(?:always\\s+)?(?:the\\s+)?(?:total|whole|everyone|all)\\b",
+            "\\bdivid\\w+\\s+by\\s+(?:the\\s+)?(?:grand total|total of the table|everyone)\\b"
+          ]
+        },
+        {
+          "code": "INDEPENDENCE_EXCLUSIVE_CONFUSION",
+          "label": "Mixes up independent and mutually exclusive",
+          "message": "The text treats independent and mutually exclusive events as the same. Exclusive events cannot happen together, so they are not independent.",
+          "patterns": [
+            "independent(?:(?!\\bnot\\b|n't|\\bnever\\b)[^.]){0,40}?\\b(?:same as|means|equals|is)\\s+(?:the same as\\s+)?(?:mutually exclusive|disjoint|cannot happen together|can't happen together)",
+            "mutually exclusive(?:(?!\\bnot\\b|n't|\\bnever\\b)[^.]){0,40}?\\b(?:means|are|is|=)\\s+(?:the same as\\s+)?independent",
+            "\\b(?:exclusive|disjoint)\\s+and\\s+independent[^.]{0,20}\\b(?:same|equivalent)",
+            "p\\(\\s*a and b\\s*\\)\\s*=\\s*p\\(\\s*a\\s*\\)\\s*\\*?\\s*p\\(\\s*b\\s*\\)\\s*(?:always|for any|for all|every)"
+          ]
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "order",
+          "message": "The text says both that the order matters and that it does not.",
+          "patterns_a": ["\\border\\s+(?:matters|is important|makes a difference)"],
+          "patterns_b": [
+            "\\border\\s+(?:does not|doesn't|doesnt|is not|isn't)\\s+(?:matter|important)",
+            "p\\(\\s*(\\w)\\s*\\|\\s*(\\w)\\s*\\)\\s*(?:is|=|equals)\\s*(?:the same as\\s+|equal to\\s+)?p\\(\\s*\\2\\s*\\|\\s*\\1\\s*\\)"
+          ]
+        },
+        {
+          "id": "independent_vs_exclusive",
+          "message": "The text says both that independent and mutually exclusive events differ and that they are the same.",
+          "patterns_a": [
+            "independent[^.]{0,60}\\b(?:not|isn't|aren't|different|differ|unlike|versus)\\b[^.]{0,40}mutually exclusive"
+          ],
+          "patterns_b": [
+            "independent(?:(?!\\bnot\\b|n't|\\bnever\\b)[^.]){0,40}?\\b(?:same as|means|equals|is)\\s+(?:the same as\\s+)?(?:mutually exclusive|disjoint|cannot happen together|can't happen together)"
+          ]
+        }
+      ],
+      "next_actions": {
+        "CONDITIONAL_REVERSED": "Re-read which event is the condition, then compute P(A | B) and P(B | A) for one table and compare them.",
+        "WRONG_SAMPLE_SPACE": "Practise finding the reduced sample space: the total for the event after the word given.",
+        "INDEPENDENCE_EXCLUSIVE_CONFUSION": "Compare P(A) * P(B) with P(A and B) for one table, then say why exclusive events cannot be independent.",
+        "ARITHMETIC_SLIP": "Practise writing the fraction first, then dividing and rounding at the end.",
+        "OTHER": "Walk through one full problem: name the events, find the reduced sample space, count A and B together, then divide.",
+        "_uncertain": "Try again with a few sentences in your own words: what the condition does to the sample space, the formula, and why the order matters.",
+        "_contradiction": "Two of your statements disagree. Decide which one you mean and rewrite that part.",
+        "_missing": "Add the missing ideas listed above and explain them in your own words.",
+        "_complete": "Good coverage of the main ideas. Try the independent practice question to check yourself."
+      }
+    }
+  }
+}
