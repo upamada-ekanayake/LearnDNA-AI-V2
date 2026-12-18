@@ -1,0 +1,20 @@
+import { expect, test } from "@playwright/test";
+import path from "node:path";
+const OUT = path.join(__dirname, "..", "..", "..", "deliverables", "phase08b", "screenshots");
+const API = "https://learndna-api.onrender.com/api/v1";
+test("public AI mode: a real PDF is read by the model and mapped to the diagnosis catalog", async ({ page, request }) => {
+  const status = await (await request.get(`${API}/provider/status`, { timeout: 120_000 })).json();
+  test.skip(status.mode !== "model", "public backend is not in model mode");
+  await page.goto("/");
+  await page.getByRole("radio", { name: /Use AI model/ }).check();
+  await page.locator('input[type="file"]').setInputFiles(path.join(__dirname, "..", "live-fixtures", "gradient-descent.pdf"));
+  await page.getByRole("button", { name: "Use this PDF" }).click();
+  await expect(page).toHaveURL(/\/session\//, { timeout: 150_000 });
+  await expect(page.getByText(/Diagnosis available/).first()).toBeVisible({ timeout: 60_000 });
+  await page.screenshot({ path: path.join(OUT, "public-ai-pdf-concept-map.png"), fullPage: true });
+  const id = page.url().split("/").pop() ?? "";
+  const token = await page.evaluate((i) => sessionStorage.getItem(`learndna:token:${i}`) ?? "", id);
+  const s = await (await request.get(`${API}/sessions/${id}`, { headers: { "X-Session-Token": token } })).json();
+  console.log("model_calls_used", s.model_calls_used);
+  expect(s.model_calls_used).toBeGreaterThan(0);
+});
