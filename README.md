@@ -4,10 +4,15 @@ LearnDNA AI points to the most likely learning gaps behind a learner's mistakes 
 
 | | |
 |---|---|
-| Live demo | `<add the Vercel URL after deployment>` |
-| Backend health | `<add the Render URL>/api/v1/health` (free hosting sleeps; open it a minute before use) |
+| Live demo | https://learn-dna-ai-v2.vercel.app |
+| Backend health | https://learndna-api.onrender.com/api/v1/health (free hosting sleeps; open it a minute before use) |
 | Demo video | `<add the link>` |
 
+## Live demo
+- App: https://learn-dna-ai-v2.vercel.app (open **Two-student demo**, then **Run both students**)
+- API health: https://learndna-api.onrender.com/api/v1/health
+- Hosted on free plans (Vercel and Render). The backend sleeps after about 15 minutes idle and takes about a minute to wake. Sessions are temporary and can disappear when the server restarts.
+- AI mode reads your own PDF or text with Gemini on the free quota. Google may keep and review text sent on unpaid quota, so do not enter personal or confidential material. The built-in samples and the two-student demo work without any model.
 ## Problem
 
 Two students give the same wrong answer. A score or a "wrong" mark cannot tell them apart, yet one student may have misread the problem and the other may hold a deep misconception. Giving both the same hint fixes neither.
@@ -305,7 +310,7 @@ They write `live-*.png` screenshots to `docs/screenshots/` and make a handful of
 - There is no authentication beyond per-session tokens.
 - In model mode, quality depends on the provider and model. Free-tier Gemini rate-limits bursts and model availability for new keys changes.
 - `pypdf` is weaker than heavier parsers on complex layouts such as multi-column or scanned pages.
-- The app has not been deployed yet. All verification so far was local. Deployment files are prepared (see Deployment). On the planned free hosting, sessions are temporary and the first request after idle is slow.
+- Deployed on free Vercel and Render plans (see Live demo). Verification: local suites plus a smoke test and browser checks against the public URLs. Chromium only; Firefox and Safari not tested.
 - Without a model (`rules_only`), pasted or uploaded material cannot be turned into a concept map; the built-in samples and the two-student demo work without one.
 
 ## Security notes
